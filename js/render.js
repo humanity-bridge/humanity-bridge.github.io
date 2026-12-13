@@ -209,9 +209,12 @@ export function renderWeekly(w) {
         <p class="hb-weekly__kicker">${icon("file-text")}<span>${esc(weeklyMeta(w.date))}</span></p>
         <h2 class="hb-weekly__title" id="hb-weekly-title">${esc(w.title)}</h2>
         ${w.teaser ? `<p class="hb-weekly__teaser">${esc(w.teaser)}</p>` : ""}
-        <button class="hb-weekly__cta" type="button" data-open-weekly>
-          <span>Bericht lesen</span>${icon("arrow-right")}
-        </button>
+        <div class="hb-weekly__foot">
+          <button class="hb-weekly__cta" type="button" data-open-weekly>
+            <span>Bericht lesen</span>${icon("arrow-right")}
+          </button>
+          <p class="hb-weekly__note">${icon("refresh-cw")}<span>Wird jede Woche aktualisiert</span></p>
+        </div>
       </div>
     </article>`;
   el.hidden = false;
