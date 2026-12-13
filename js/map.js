@@ -13,15 +13,15 @@
  *   Markiertes Land antippen: hinzoomen + Bericht öffnen.
  *   Start: eingezoomt auf die Krisenregion. Rauszoomen bis zur ganzen Welt ist möglich.
  */
-import { esc, safeColor } from "./util.js";
+import { esc, countryColor } from "./util.js";
 import { icon } from "./icons.js";
 
 const WORLD_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json";
 const WORLD_LOW_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json"; // 10× weniger Punkte, nur während Bewegung
 const ANTARCTICA = "010";
 const MAX_ZOOM_FACTOR = 9;      // maximaler Zoom relativ zur Startansicht
-const LAND = "#24344c";
-const BORDER = "#3a4d6a";
+const LAND = "#e3dad3";   // helles Warmgrau auf Creme
+const BORDER = "#faf6f1"; // feine helle Grenzen
 
 let worldPromise = null;
 let worldLowPromise = null;
@@ -243,14 +243,14 @@ export function createMap(container, { onSelect, avoid = [] }) {
       if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
       ctx.beginPath();
       ctx.arc(x, y, 7, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(15, 27, 45, .45)";
+      ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.lineWidth = 2;
       ctx.strokeStyle = h.color;
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(x, y, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = h.color;
       ctx.fill();
     }
 
@@ -338,7 +338,7 @@ export function createMap(container, { onSelect, avoid = [] }) {
         const path = new Path2D();
         d3.geoPath(proj, path)(x.f);
         const p = geo.centroid(x.f);
-        return { ...x, color: safeColor(x.c.mapColor, "#ff3b4e"), path, bounds: geo.bounds(x.f), p };
+        return { ...x, color: countryColor(x.c.mapColor), path, bounds: geo.bounds(x.f), p };
       })
       .filter((x) => Number.isFinite(x.p[0]) && Number.isFinite(x.p[1]));
 

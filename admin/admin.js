@@ -7,14 +7,14 @@ import { loadAuth, loadFirestore } from "../js/firebase.js";
 import { SAMPLE_DATA, STAT_ICONS, PROJECT_TAGS, flagUrlFor } from "../js/sample-data.js";
 import { createMap } from "../js/map.js";
 import { icon } from "../js/icons.js";
-import { esc, imgTag, hydrateIcons, toast, safeColor, socialUrl, completeUrl } from "../js/util.js";
+import { esc, imgTag, hydrateIcons, toast, safeColor, countryColor, MAP_PALETTE, socialUrl, completeUrl } from "../js/util.js";
 import { matchCountry, byKey, countryNames } from "./country-match.js";
 import { processAndUpload } from "./upload.js";
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const MAX_DOC_CHARS = 900_000; // Firestore-Limit liegt bei 1 MB pro Dokument
-const MAP_COLORS = ["#ff3b4e", "#ff4d6d", "#ff8a1f", "#f5c518", "#9b6bff", "#2f9bff"];
-const COLOR_NAMES = ["Rot", "Pink", "Orange", "Gelb", "Lila", "Blau"];
+const MAP_COLORS = MAP_PALETTE.map((p) => p.hex);   // Bordeaux-Palette (alte Farben werden beim Laden umgestellt)
+const COLOR_NAMES = MAP_PALETTE.map((p) => p.name);
 const TONES = { red: "Rot", orange: "Orange", blue: "Blau", grey: "Grau" };
 const URL_OK = /^https?:\/\/\S+\.\S+/i;
 const MAX_SOURCES = 10;
@@ -153,7 +153,7 @@ function sanitize(raw) {
   d.moreCountries = { text: s(r.moreCountries?.text, 120), coverUrl: s(r.moreCountries?.coverUrl, 500) };
   d.countries = (Array.isArray(r.countries) ? r.countries : []).filter((c) => c && c.id && c.name).map((c) => ({
     id: s(c.id, 80), name: s(c.name, 60), isoNumeric: s(c.isoNumeric, 40), flagCode: s(c.flagCode, 4),
-    flagUrl: s(c.flagUrl, 500), flagCustom: c.flagCustom === true, mapColor: safeColor(c.mapColor, MAP_COLORS[0]),
+    flagUrl: s(c.flagUrl, 500), flagCustom: c.flagCustom === true, mapColor: countryColor(c.mapColor, MAP_COLORS[0]),
     coverUrl: s(c.coverUrl, 500), visible: c.visible !== false,
     badge: { text: s(c.badge?.text, 40), tone: TONES[c.badge?.tone] ? c.badge.tone : "red" },
     stats: [0, 1].map((i) => ({ icon: STAT_ICONS[c.stats?.[i]?.icon] ? c.stats[i].icon : "users", value: s(c.stats?.[i]?.value, 30), label: s(c.stats?.[i]?.label, 60) })),

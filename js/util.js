@@ -44,8 +44,27 @@ const BADGE_TONES = new Set(["red", "orange", "blue", "grey"]);
 export const badgeTone = (t) => (BADGE_TONES.has(t) ? t : "grey");
 
 /** Nur Hex-Farben zulassen (Admin-Eingabe landet in style-Attributen). */
-export const safeColor = (c, fallback = "#3d7bf5") =>
+export const safeColor = (c, fallback = "#8c1d2c") =>
   /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(String(c ?? "")) ? c : fallback;
+
+/** Kartenfarben der Länder, abgestimmt auf Bordeaux (Admin-Auswahl, Karte, Kartenkante). */
+export const MAP_PALETTE = [
+  { hex: "#8c1d2c", name: "Bordeaux" },
+  { hex: "#b8323f", name: "Rot" },
+  { hex: "#b8612f", name: "Terrakotta" },
+  { hex: "#a07a2c", name: "Ocker" },
+  { hex: "#6d2a4f", name: "Pflaume" },
+  { hex: "#4f5d6b", name: "Schiefer" }
+];
+/** Alte, knallige Farben (vor dem Bordeaux-Design gespeichert) auf die neue Palette abbilden. */
+const LEGACY_COLORS = {
+  "#ff3b4e": "#8c1d2c", "#ff4d6d": "#b8323f", "#ff8a1f": "#b8612f",
+  "#f5c518": "#a07a2c", "#9b6bff": "#6d2a4f", "#2f9bff": "#4f5d6b"
+};
+export const countryColor = (c, fallback = MAP_PALETTE[0].hex) => {
+  const hex = safeColor(c, fallback).toLowerCase();
+  return LEGACY_COLORS[hex] || hex;
+};
 
 /**
  * Cloudinary-Bilder in passender Größe anfordern (spart Datenvolumen + Credits).
