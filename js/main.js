@@ -5,6 +5,7 @@ import { initDrawer, openCountryReport, openProject, openCountryList, openWeekly
 import { createMap } from "./map.js";
 import { initLoader } from "./loader.js";
 import { initScrollSpy, initSearch } from "./nav.js";
+import { initShop } from "./shop.js";
 
 let site = null;
 
@@ -62,6 +63,7 @@ initLoader();
 hydrateIcons();
 initDrawer();
 initScrollSpy();
+initShop();
 
 const map = createMap(document.getElementById("hb-map"), {
   onSelect: showCountry,
